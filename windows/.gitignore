@@ -1,0 +1,27 @@
+# Flutter/Dart specific
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android specific (Sangat penting!)
+android/.gradle/
+android/local.properties
+android/.idea/
+android/app/build/
+
+# iOS specific
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/App.framework
+ios/Pods/
+
+# VS Code (Editor)
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
