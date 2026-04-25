@@ -1,66 +1,38 @@
-# Glowly Beauty - Flutter App (v2.0)
+# Glowly BeautyMobile
 
+Glowly Beauty adalah aplikasi e-commerce produk kecantikan yang dikembangkan sebagai pemenuhan tugas Mata Kuliah PABP. Aplikasi ini dibangun menggunakan Flutter dengan fokus pada performa, keamanan komunikasi data, dan pengalaman pengguna.
 Aplikasi mobile e-commerce kecantikan dengan role-based access (Admin & User).
 
-## Struktur Project (24 file)
+**Framework**: Flutter (Android Platform).
+**Data Source**: Integrasi REST API (Backend UTS) dengan implementasi **JWT (JSON Web Token)** untuk keamanan.
+**State Management**: Implementasi penuh menggunakan **Provider**.
+**UI/UX**: Mengimplementasikan *Three-State UI* (Loading, Error, dan Success) pada setiap halaman.
 
-```
-lib/
-├── main.dart
-├── config/
-│   ├── app_config.dart       ← URL backend (EDIT INI)
-│   └── app_theme.dart        ← Tema warna pink
-├── models/
-│   ├── user_model.dart
-│   ├── product_model.dart
-│   ├── cart_model.dart       ← Model keranjang
-│   └── api_exception.dart
-├── services/
-│   ├── auth_service.dart     ← Login + JWT storage
-│   └── product_service.dart  ← CRUD + image upload
-├── providers/
-│   ├── auth_provider.dart    ← State auth
-│   ├── product_provider.dart ← State produk
-│   └── cart_provider.dart    ← State keranjang (NEW)
-├── screens/
-│   ├── splash_screen.dart    ← Auto cek JWT
-│   ├── login_screen.dart     ← Form login
-│   ├── main_screen.dart      ← Bottom nav (NEW)
-│   ├── home_screen.dart      ← Daftar produk
-│   ├── product_detail_screen.dart
-│   ├── product_form_screen.dart  ← Image picker (NEW)
-│   ├── cart_screen.dart      ← Keranjang (NEW)
-│   └── profile_screen.dart   ← Profil (NEW)
-├── widgets/
-│   ├── product_card.dart     ← Card + cart button
-│   ├── state_widgets.dart    ← Loading/error/empty
-│   └── custom_text_field.dart
-└── utils/
-    └── snackbar_helper.dart
-```
+## Fitur Tambahan (Implementasi CRUD)
+Aplikasi ini telah mengimplementasikan fitur tambahan untuk meningkatkan kualitas:
+- **Manajemen Keranjang (CRUD)**: Pengguna dapat menambah, melihat, mengupdate jumlah, hingga menghapus item dari keranjang yang tersinkronisasi dengan API.
+- **Responsive Layout**: Antarmuka yang dioptimalkan untuk berbagai ukuran layar perangkat mobile.
+- **Autentikasi Aman**: Login dan registrasi yang tersinkronisasi dengan backend menggunakan token JWT.
 
-## Fitur per Role
+## Tech Stack
+- **Framework**: Flutter (Dart)
+- **State Management**: Provider
+- **Networking**: HTTP Package (dengan JWT interceptor)
+- **Backend API**: Laravel (RESTful API)
+- **Version Control**: Git & GitHub
 
-### 👑 Admin (admin@glowly.com / admin123)
-- Lihat semua produk
-- Tambah produk (foto dari Galeri / Kamera / URL)
-- Edit produk
-- Hapus produk
-- Halaman Profil
+## Fitur Utama
+- **Authentication**: Login dan registrasi pengguna.
+- **Product Catalog**: Menampilkan daftar produk dengan detail.
+- **Cart System**: Menambah, mengurangi, dan menghapus barang dari keranjang.
+- **Responsive UI**: Tampilan yang nyaman untuk mobile.
 
-### 👤 User (user@glowly.com / user123)
-- Lihat semua produk
-- Tambah ke Keranjang langsung dari card produk
-- Halaman Keranjang (qty +/-, hapus, checkout)
-- Halaman Profil
+## Cara Menjalankan
+1. Clone repository ini:
+   `git clone https://github.com/ailoys10/glowly-beauty-mobile.git`
+2. Masuk ke folder proyek:
+   `cd glowly-beauty-mobile`
+3. Jalankan aplikasi:
+   `flutter run`
 
-## Setup
-
-1. Edit `lib/config/app_config.dart`:
-   - HP fisik: `http://192.168.x.x:3000` (IP laptop kamu)
-2. `flutter pub get`
-3. Jalankan backend: `node index.js`
-4. `flutter run -d <device_id>`
-
-## Permission Android (image_picker)
-Otomatis ditambahkan oleh package image_picker.
+Sipa Nurul Azizah - 
